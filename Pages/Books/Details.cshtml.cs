@@ -28,10 +28,16 @@ namespace Cojocariu_Valentina_Lab2.Pages.Books
                 return NotFound();
             }
 
+            // Am adăugat .Include(b => b.BookCategories).ThenInclude(b => b.Category)
+            // și .AsNoTracking() pentru eficiență
             var book = await _context.Book
                 .Include(b => b.Publisher)
                 .Include(b => b.Author)
+                .Include(b => b.BookCategories)
+                    .ThenInclude(b => b.Category)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (book == null)
             {
                 return NotFound();
