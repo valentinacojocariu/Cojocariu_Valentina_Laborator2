@@ -32,6 +32,7 @@ namespace Cojocariu_Valentina_Lab2.Pages.Books
 
             Book = await _context.Book
                   .Include(b => b.Publisher)
+                   .Include(b => b.Author)
                   .Include(b => b.BookCategories).ThenInclude(b => b.Category)
                   .AsNoTracking()
                   .FirstOrDefaultAsync(m => m.ID == id);
@@ -43,7 +44,11 @@ namespace Cojocariu_Valentina_Lab2.Pages.Books
 
             PopulateAssignedCategoryData(_context, Book);
 
-         
+            var authorList = _context.Author.Select(x => new
+            {
+                x.ID,
+                FullName = x.LastName + " " + x.FirstName
+            });
 
             ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName", Book.PublisherID);
 
